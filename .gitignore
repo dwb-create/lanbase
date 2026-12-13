@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+settings.json
+notes.txt
+_test_src/
+_test_dest/
