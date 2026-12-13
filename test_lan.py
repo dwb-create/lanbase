@@ -7,7 +7,7 @@ import socket
 import threading
 import time
 
-import tandem as lt
+import lanbase as lt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 dest = os.path.join(HERE, "_test_dest")

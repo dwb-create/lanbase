@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tandem — файлы, чат и контроль для двух компов в домашней сети."""
+"""LanBase — файлы, чат и контроль для двух компов в домашней сети."""
 
 import json
 import os
@@ -10,7 +10,7 @@ import time
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 
-APP_NAME = "Tandem"
+APP_NAME = "LanBase"
 APP_VERSION = "1.3"
 DISCOVER_PORT = 51820
 SYNC_PORT = 51821
@@ -30,7 +30,7 @@ GAME_PORTS = {
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_FILE = os.path.join(HERE, "settings.json")
 AUTOSTART_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-AUTOSTART_NAME = "Tandem"
+AUTOSTART_NAME = "LanBase"
 
 
 def load_settings():
@@ -79,7 +79,7 @@ def set_autostart(enabled):
     pythonw = os.path.join(os.path.dirname(exe), "pythonw.exe")
     if os.path.exists(pythonw):
         exe = pythonw
-    script = os.path.join(HERE, "lan_tools.py")
+    script = os.path.join(HERE, "lanbase.py")
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, AUTOSTART_KEY, 0,
                         winreg.KEY_SET_VALUE) as key:
         if enabled:
@@ -997,7 +997,7 @@ class App:
                              lambda icon, item: self.tray_queue.put("quit")),
         )
         try:
-            self.tray = pystray.Icon("lantools", img,
+            self.tray = pystray.Icon("lanbase", img,
                                      f"{APP_NAME} v{APP_VERSION}", menu)
             threading.Thread(target=self.tray.run, daemon=True).start()
             self._log("Окно закрывается в трей: значок «L» рядом с часами")
