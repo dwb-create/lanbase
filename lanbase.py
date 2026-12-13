@@ -5,6 +5,7 @@ import json
 import os
 import queue
 import socket
+import sys
 import threading
 import time
 import tkinter as tk
@@ -27,7 +28,10 @@ GAME_PORTS = {
     2457: "Valheim",
     28015: "Rust",
 }
-HERE = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    HERE = os.path.dirname(sys.executable)
+else:
+    HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_FILE = os.path.join(HERE, "settings.json")
 AUTOSTART_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 AUTOSTART_NAME = "LanBase"
@@ -73,18 +77,20 @@ def get_autostart():
 
 
 def set_autostart(enabled):
-    import sys
     import winreg
-    exe = sys.executable
-    pythonw = os.path.join(os.path.dirname(exe), "pythonw.exe")
-    if os.path.exists(pythonw):
-        exe = pythonw
-    script = os.path.join(HERE, "lanbase.py")
+    if getattr(sys, "frozen", False):
+        command = f'"{sys.executable}"'
+    else:
+        exe = sys.executable
+        pythonw = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        if os.path.exists(pythonw):
+            exe = pythonw
+        script = os.path.join(HERE, "lanbase.py")
+        command = f'"{exe}" "{script}"'
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, AUTOSTART_KEY, 0,
                         winreg.KEY_SET_VALUE) as key:
         if enabled:
-            winreg.SetValueEx(key, AUTOSTART_NAME, 0, winreg.REG_SZ,
-                              f'"{exe}" "{script}"')
+            winreg.SetValueEx(key, AUTOSTART_NAME, 0, winreg.REG_SZ, command)
         else:
             try:
                 winreg.DeleteValue(key, AUTOSTART_NAME)

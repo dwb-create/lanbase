@@ -58,6 +58,12 @@ python test_lan.py
 Тесты поднимают реальные сокеты на localhost и проверяют discovery,
 присутствие, синхронизацию (полную, no-op и diff), входящие, чат и блокнот.
 
+Сборка однофайлового exe (папку сборки держу вне репозитория, сам exe в git не попадает):
+
+```bat
+python -m PyInstaller --onefile --noconsole --name LanBase lanbase.py
+```
+
 ## Файлы
 
 - `lanbase.py` — всё приложение (сеть + GUI)
