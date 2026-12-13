@@ -1,5 +1,13 @@
 # LanBase
 
+[![GitHub release](https://img.shields.io/github/v/release/dwb-create/lanbase?color=blue)](https://github.com/dwb-create/lanbase/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows-informational)](#требования)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-yellow)](https://python.org)
+
+> Localhost LAN companion for two PCs: folder sync, AirDrop-style file transfer, chat,
+> shared notepad, device presence — no internet, no cloud, no server.
+
 **LanBase** — домашняя утилита «два компа как один»: файлы, чат и внимание к сети
 без интернета, без облаков и без установки серверов. Только Python и локальная сеть.
 
